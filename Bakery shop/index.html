@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Dreams Bakery - Freshly Baked Daily</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">Sweet Dreams Bakery</div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link" data-section="home">Home</a>
+                <div class="category-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">Categories</a>
+                    <div class="dropdown-menu">
+                        <a href="#" class="dropdown-item" data-category="coffee">Coffee</a>
+                        <a href="#" class="dropdown-item" data-category="breads">Breads</a>
+                        <a href="#" class="dropdown-item" data-category="cakes">Cakes</a>
+                        <a href="#" class="dropdown-item" data-category="donuts">Donuts</a>
+                    </div>
+                </div>
+                <a href="#account" class="nav-link">Account</a>
+                <a href="#contact" class="nav-link" data-section="contact">Contact Me</a>
+            </div>
+             <div class="cart-container">
+                     <a href="#" class="nav-link cart-link">  🛒Cart (<span id="cart-count">0</span>)</a> 
+                </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <section class="hero-section" id="home">
+        <div class="carousel-container">
+            <div class="carousel-slide active">
+                <img src="bread.jpg" alt="Artisan Bakery">
+                <div class="carousel-content">
+                    <h1>Freshly Baked Daily</h1>
+                    <p>Experience the finest artisan breads and pastries</p>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img src="Tasty cakes in bakery display by Beautiful things on @creativemarket.jpeg" alt="Fresh Pastries">
+                <div class="carousel-content">
+                    <h1>Sweet Perfection</h1>
+                    <p>Indulge in our handcrafted cakes and desserts</p>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img src="download.jpeg" alt="Coffee & Bakery">
+                <div class="carousel-content">
+                    <h1>Coffee & More</h1>
+                    <p>Perfect pairings for every moment of your day</p>
+                </div>
+            </div>
+            <button class="carousel-btn prev-btn" onclick="changeSlide(-1)">‹</button>
+            <button class="carousel-btn next-btn" onclick="changeSlide(1)">›</button>
+            <div class="carousel-dots">
+                <span class="dot active" onclick="goToSlide(1)"></span>
+                <span class="dot" onclick="goToSlide(2)"></span>
+                <span class="dot" onclick="goToSlide(3)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Navigation -->
+    <section class="category-nav">
+        <div class="container">
+            <div class="category-buttons">
+                <button class="category-btn active" data-category="coffee">
+                    <span class="category-icon">☕</span>
+                    <span>Coffee</span>
+                </button>
+                <button class="category-btn" data-category="breads">
+                    <span class="category-icon">🍞</span>
+                    <span>Breads</span>
+                </button>
+                <button class="category-btn" data-category="cakes">
+                    <span class="category-icon">🎂</span>
+                    <span>Cakes</span>
+                </button>
+                <button class="category-btn" data-category="donuts">
+                    <span class="category-icon">🍩</span>
+                    <span>Donuts</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Sections -->
+    <main class="main-content">
+        <!-- Coffee Section -->
+        <section class="product-section active" id="coffee-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Premium Coffee Selection</h2>
+                    <p class="section-quote">"Life begins after coffee" - Every coffee lover ever</p>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card" data-product="espresso">
+                        <img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Espresso">
+                        <div class="product-info">
+                            <h3>Classic Espresso</h3>
+                            <p class="price">$3.50</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('espresso', 'Classic Espresso', 3.50)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="cappuccino">
+                        <img src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Cappuccino">
+                        <div class="product-info">
+                            <h3>Creamy Cappuccino</h3>
+                            <p class="price">$4.25</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('cappuccino', 'Creamy Cappuccino', 4.25)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="latte">
+                        <img src="https://images.pexels.com/photos/1684151/pexels-photo-1684151.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Latte">
+                        <div class="product-info">
+                            <h3>Vanilla Latte</h3>
+                            <p class="price">$4.75</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('latte', 'Vanilla Latte', 4.75)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="mocha">
+                        <img src="Mocha Coffee.jpeg" alt="Mocha">
+                        <div class="product-info">
+                            <h3>Chocolate Mocha</h3>
+                            <p class="price">$5.00</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('mocha', 'Chocolate Mocha', 5.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="americano">
+                        <img src="Top Coffee Beans for the Perfect Americano Brew.jpeg" alt="Americano">
+                        <div class="product-info">
+                            <h3>Bold Americano</h3>
+                            <p class="price">$3.25</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('americano', 'Bold Americano', 3.25)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="macchiato">
+                        <img src="Ice Caramel Macchiato.jpeg" alt="Macchiato">
+                        <div class="product-info">
+                            <h3>Caramel Macchiato</h3>
+                            <p class="price">$4.95</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('macchiato', 'Caramel Macchiato', 4.95)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="frappuccino">
+                        <img src="Frapphein - espresso, latte, ghiaccio e panna - Injoy!.jpeg" alt="Frappuccino">
+                        <div class="product-info">
+                            <h3>Iced Frappuccino</h3>
+                            <p class="price">$5.50</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('frappuccino', 'Iced Frappuccino', 5.50)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="coldBrew">
+                        <img src="https://images.pexels.com/photos/2396220/pexels-photo-2396220.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Cold Brew">
+                        <div class="product-info">
+                            <h3>Cold Brew</h3>
+                            <p class="price">$4.00</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('coldBrew', 'Cold Brew', 4.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="affogato">
+                        <img src="Affogato al Caffè.jpeg" alt="Affogato">
+                        <div class="product-info">
+                            <h3>Affogato</h3>
+                            <p class="price">$5.75</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('affogato', 'Affogato', 5.75)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="cortado">
+                        <img src="https://images.pexels.com/photos/3879495/pexels-photo-3879495.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Cortado">
+                        <div class="product-info">
+                            <h3>Cortado</h3>
+                            <p class="price">$4.50</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('cortado', 'Cortado', 4.50)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Breads Section -->
+        <section class="product-section" id="breads-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Artisan Bread Collection</h2>
+                    <p class="section-quote">"Good bread is the most fundamentally satisfying of all foods" - James Beard</p>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card" data-product="sourdough">
+                        <img src="https://images.pexels.com/photos/1586947/pexels-photo-1586947.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sourdough">
+                        <div class="product-info">
+                            <h3>Artisan Sourdough</h3>
+                            <p class="price">$6.50</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('sourdough', 'Artisan Sourdough', 6.50)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="baguette">
+                        <img src="Easy To Make French Baguettes.jpeg" alt="Baguette">
+                        <div class="product-info">
+                            <h3>French Baguette</h3>
+                            <p class="price">$4.25</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('baguette', 'French Baguette', 4.25)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="wholegrain">
+                        <img src="Whole Grain Pumpernickel, and a look at our new FAQs page - Artisan Bread in Five Minutes a Day.jpeg" alt="Whole Grain">
+                        <div class="product-info">
+                            <h3>Whole Grain Loaf</h3>
+                            <p class="price">$5.75</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('wholegrain', 'Whole Grain Loaf', 5.75)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="ciabatta">
+                        <img src="An Italian Classic_ How to Make Ciabatta Bread - Honest Cooking.jpeg" alt="Ciabatta">
+                        <div class="product-info">
+                            <h3>Italian Ciabatta</h3>
+                            <p class="price">$5.00</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('ciabatta', 'Italian Ciabatta', 5.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="rye">
+                        <img src="Dark Rye.jpeg" alt="Rye Bread">
+                        <div class="product-info">
+                            <h3>Dark Rye Bread</h3>
+                            <p class="price">$6.00</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('rye', 'Dark Rye Bread', 6.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="focaccia">
+                        <img src="Rosemary Garlic Focaccia Recipe.jpeg" alt="Focaccia">
+                        <div class="product-info">
+                            <h3>Herb Focaccia</h3>
+                            <p class="price">$7.25</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('focaccia', 'Herb Focaccia', 7.25)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="pumpernickel">
+                        <img src="Pumpernickel Poetry_ Aesthetic Bread Bakery Charms.jpeg" alt="Pumpernickel">
+                        <div class="product-info">
+                            <h3>Pumpernickel Bread</h3>
+                            <p class="price">$6.75</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('pumpernickel', 'Pumpernickel Bread', 6.75)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="challah">
+                        <img src="Golden Braid Challah.jpeg" alt="Challah">
+                        <div class="product-info">
+                            <h3>Braided Challah</h3>
+                            <p class="price">$8.50</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('challah', 'Braided Challah', 8.50)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cakes Section -->
+        <section class="product-section" id="cakes-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Exquisite Cake Collection</h2>
+                    <p class="section-quote">"Let them eat cake, and let it be delicious" - Marie Antoinette (probably)</p>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card" data-product="chocolate">
+                        <img src="https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Chocolate Cake">
+                        <div class="product-info">
+                            <h3>Rich Chocolate Cake</h3>
+                            <p class="price">$25.00</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('chocolate', 'Rich Chocolate Cake', 25.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="vanilla">
+                        <img src="https://images.pexels.com/photos/3992133/pexels-photo-3992133.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Vanilla Cake">
+                        <div class="product-info">
+                            <h3>Classic Vanilla Cake</h3>
+                            <p class="price">$22.00</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('vanilla', 'Classic Vanilla Cake', 22.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="strawberry">
+                        <img src="https://images.pexels.com/photos/1721932/pexels-photo-1721932.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Strawberry Cake">
+                        <div class="product-info">
+                            <h3>Fresh Strawberry Cake</h3>
+                            <p class="price">$28.00</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('strawberry', 'Fresh Strawberry Cake', 28.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="carrot">
+                        <img src="https://images.pexels.com/photos/2144112/pexels-photo-2144112.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Carrot Cake">
+                        <div class="product-info">
+                            <h3>Spiced Carrot Cake</h3>
+                            <p class="price">$24.00</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('carrot', 'Spiced Carrot Cake', 24.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="red-velvet">
+                        <img src="Easy Yet Elegant Red Velvet Cake Decorating Ideas.jpeg" alt="Red Velvet">
+                        <div class="product-info">
+                            <h3>Red Velvet Cake</h3>
+                            <p class="price">$26.50</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('red-velvet', 'Red Velvet Cake', 26.50)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="lemon">
+                        <img src="How to Make the Perfect Lemon Drizzle Cake 🍋 – Tangy, Sweet & Easy Recipe!.jpeg" alt="Lemon Cake">
+                        <div class="product-info">
+                            <h3>Zesty Lemon Cake</h3>
+                            <p class="price">$23.50</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('lemon', 'Zesty Lemon Cake', 23.50)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="tiramisu">
+                        <img src="☕ Tiramisu with a Twist _ Classic Dessert Reinvented 🍰.jpeg" alt="Tiramisu">
+                        <div class="product-info">
+                            <h3>Italian Tiramisu</h3>
+                            <p class="price">$30.00</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('tiramisu', 'Italian Tiramisu', 30.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="cheesecake">
+                        <img src="https://images.pexels.com/photos/2113556/pexels-photo-2113556.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Cheesecake">
+                        <div class="product-info">
+                            <h3>New York Cheesecake</h3>
+                            <p class="price">$27.00</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('cheesecake', 'New York Cheesecake', 27.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="black-forest">
+                        <img src="Forêt Noire Magnifique - purerecette.jpeg" alt="Black Forest">
+                        <div class="product-info">
+                            <h3>Black Forest Cake</h3>
+                            <p class="price">$29.00</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('black-forest', 'Black Forest Cake', 29.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="opera">
+                        <img src="Opera Cake.jpeg" alt="Opera Cake">
+                        <div class="product-info">
+                            <h3>French Opera Cake</h3>
+                            <p class="price">$32.00</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('opera', 'French Opera Cake', 32.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="funfetti">
+                        <img src="Bolos de Aniversário Modernos – Tendências e Estilos Sofisticados! ✨.jpeg" alt="Funfetti">
+                        <div class="product-info">
+                            <h3>Celebration Funfetti</h3>
+                            <p class="price">$24.50</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('funfetti', 'Celebration Funfetti', 24.50)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="coconut">
+                        <img src="download (2).jpeg" alt="Coconut Cake">
+                        <div class="product-info">
+                            <h3>Tropical Coconut Cake</h3>
+                            <p class="price">$25.50</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('coconut', 'Tropical Coconut Cake', 25.50)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="german-chocolate">
+                        <img src="https://images.pexels.com/photos/2067396/pexels-photo-2067396.jpeg?auto=compress&cs=tinysrgb&w=400" alt="German Chocolate">
+                        <div class="product-info">
+                            <h3>German Chocolate Cake</h3>
+                            <p class="price">$28.50</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('german-chocolate', 'German Chocolate Cake', 28.50)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="tres-leches">
+                        <img src="Tiramisu tres leches cake  — Truffle&Egg recipes.jpeg" alt="Tres Leches">
+                        <div class="product-info">
+                            <h3>Tres Leches Cake</h3>
+                            <p class="price">$26.00</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('tres-leches', 'Tres Leches Cake', 26.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donuts Section -->
+        <section class="product-section" id="donuts-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Gourmet Donut Selection</h2>
+                    <p class="section-quote">"Donut worry, be happy!" - Homer Simpson wisdom</p>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card" data-product="glazed">
+                        <img src="https://images.pexels.com/photos/2373520/pexels-photo-2373520.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Glazed Donut">
+                        <div class="product-info">
+                            <h3>Classic Glazed</h3>
+                            <p class="price">$2.50</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('glazed', 'Classic Glazed', 2.50)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="chocolate-frosted">
+                        <img src="Chocolate Glazed Donuts by Master Baker - My Urban Treats.jpeg" alt="Chocolate Frosted">
+                        <div class="product-info">
+                            <h3>Chocolate Frosted</h3>
+                            <p class="price">$3.00</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('chocolate-frosted', 'Chocolate Frosted', 3.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="strawberry-frosted">
+                        <img src="download (1).jpeg" alt="Strawberry Frosted">
+                        <div class="product-info">
+                            <h3>Strawberry Frosted</h3>
+                            <p class="price">$3.00</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('strawberry-frosted', 'Strawberry Frosted', 3.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="boston-cream">
+                        <img src="https://images.pexels.com/photos/3730694/pexels-photo-3730694.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Boston Cream">
+                        <div class="product-info">
+                            <h3>Boston Cream</h3>
+                            <p class="price">$3.75</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('boston-cream', 'Boston Cream', 3.75)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="jelly-filled">
+                        <img src="https://images.pexels.com/photos/4686960/pexels-photo-4686960.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Jelly Filled">
+                        <div class="product-info">
+                            <h3>Raspberry Jelly Filled</h3>
+                            <p class="price">$3.25</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('jelly-filled', 'Raspberry Jelly Filled', 3.25)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="old-fashioned">
+                        <img src="Chocolate Frosted Donuts Recipe – A Sweet You Can’t Resist!.jpeg" alt="Old Fashioned">
+                        <div class="product-info">
+                            <h3>Old Fashioned</h3>
+                            <p class="price">$2.75</p>
+                            <button class="add-to-cart-btn" onclick="addToCart('old-fashioned', 'Old Fashioned', 2.75)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>We'd love to hear from you!</p>
+                    <div class="contact-details">
+                        <p><strong>Phone:</strong> (555) 123-BAKE</p>
+                        <p><strong>Email:</strong> hello@sweetdreamsbakery.com</p>
+                        <p><strong>Address:</strong> 123 Baker Street, Sweet City, SC 12345</p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <textarea placeholder="Your Message" rows="4" required></textarea>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Popup -->
+
+<!-- Product Popup -->
+<div class="popup-overlay" id="popup-overlay">
+    <div class="popup-content">
+        <button class="popup-close" onclick="closePopup()">&times;</button>
+        <img class="popup-image" src="" alt="">
+        <div class="popup-details">
+            <h3 class="popup-title"></h3>
+            <p class="popup-description"></p>
+            <p class="popup-price"></p>
+            <button class="popup-add-to-cart">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-total">
+            <p>Total: $<span id="cart-total">0.00</span></p>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+       
+     <script src="script.js"></script>
+</body>
+</html>
